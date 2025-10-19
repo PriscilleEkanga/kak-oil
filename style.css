@@ -1,0 +1,824 @@
+/* Reset de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+  }
+  /* Appliquer un padding-top sur toutes les pages sauf l’accueil */
+body.with-padding {
+    padding-top: 50px; /* ajuste selon la hauteur de ton header */
+  }
+
+  h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #2e5e2e; /* Vert naturel */
+    font-family: 'sans serif', cursive;
+    text-align: center;
+  }
+  
+  
+
+  /* Barre de navigation */
+
+  .navbar {
+    display: flex;
+    justify-content: space-between; /* Espace entre logo et liens */
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #228B22;
+  }
+       /* Fixe le header en haut */
+    header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+  
+  .logo a {
+    font-size: 24px;
+    font-family: 'Great Vibes', cursive;
+    font-style: italic;
+    font-weight: bold;
+    text-decoration: none;
+    color: #ffffff;
+  }
+  .logo-img {
+    height: 40px;
+    width: auto;
+  }
+  
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .nav-links a:hover {
+    color:  #652712; 
+  }
+  
+  /* Icône burger - cachée en version desktop */
+    .burger {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  /* Responsive */
+@media screen and (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 70px;
+      right: 0;
+      background-color:  #228B22;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 200px;
+      padding: 1rem;
+      display: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+    }
+  
+    .nav-links.active {
+      display: flex;
+    }
+  
+    .burger {
+      display: block;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+  }
+
+
+  /* Footer */
+
+  .site-footer {
+    background-color: #228B22; /* Même vert forêt que le header */
+    color: #fff; /* Texte blanc */
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px; /* Pour éviter qu'il colle au contenu */
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .socials {
+    margin-top: 15px;
+  }
+  
+  .socials a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 20px;
+    transition: color 0.3s;
+  }
+  
+  .socials a:hover {
+    color:  #652712; /* Jaune or au survol */
+  }
+  
+
+
+
+  /* bannière section */
+
+  .hero-banner {
+    background-image: url('images/Saved Pictures/palmier-a-huile.jpeg'); /* Mets le bon chemin de ton image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 70vh; /* ✅ Prend toute la hauteur de l’écran */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden; /* Pour éviter les débordements */
+  }
+  
+  /* Assombrir légèrement l'image */
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+  
+  /* Texte au-dessus de l’ombre */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-family: 'Great Vibes', cursive;
+  }
+  
+  .hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+  
+  /* Bouton */
+  .hero-button {
+    background-color: #228B22; /* Jaune or */
+    color: #000;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  
+  .hero-button:hover {
+    background-color: #fff;
+    color:  #652712;
+  }
+  
+
+/* services cards */
+
+.services-section {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+  }
+  
+  .services-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #228B22;
+    font-family: 'sans serif', cursive;
+  }
+  
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .service-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  
+  .service-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  .service-card h3 {
+    margin: 15px 0 5px;
+    font-size: 22px;
+    color: #333;
+  }
+  
+  .service-card p {
+    padding: 0 15px;
+    font-size: 15px;
+    color: #666;
+  }
+  
+  .price {
+    display: block;
+    margin: 15px 0 20px;
+    font-weight: bold;
+    color: #228B22;
+    font-size: 18px;
+  }
+  
+  .btn {
+    background-color: #228B22; /* vert forêt */
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-family: 'sans serif', cursive;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn:hover {
+    background-color: #652712; /* vert un peu plus foncé au survol */
+  }
+
+  /* Découvrez les différentes recettes */
+
+  .recette-banner {
+    background: url('images/Saved Pictures/IMG-20250306-WA0030.jpg') center/cover no-repeat;
+    padding: 80px 20px;
+    color: white;
+    text-align: center;
+    position: relative;
+    border-radius: 12px;
+    margin: 60px 20px;
+  }
+  
+  .recette-banner::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+  }
+  
+  .recette-banner-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .recette-banner h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    font-family: 'sans serif', cursive;
+    color: white;
+  }
+  
+  .recette-banner p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+  }
+  
+  .recette-banner-button {
+    background-color: #1e7a1e;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+  
+  .recette-banner-button:hover {
+    background-color: #652712;
+  }
+
+  /* Recette */
+
+  /* ----- Section recettes flip ----- */
+.recettes-flip {
+    padding: 60px 20px;
+    background:#fff;
+    text-align:center;
+  }
+  
+  .recettes-flip h2 {
+    font-size:2em;
+    color:#2e5e2e;
+    margin-bottom:40px;
+    font-family:'sans serif',cursive;
+  }
+  
+  /* grille responsive */
+  .flip-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+  }
+  
+  /* carte container */
+  .flip-card {
+    perspective:1000px;      /* profondeur pour l’effet 3D */
+  }
+  
+  .flip-inner {
+    position:relative;
+    width:100%;
+    height:350px;
+    transform-style:preserve-3d;
+    transition:transform .6s;
+  }
+  
+  /* déclenche la rotation au survol */
+  .flip-card:hover .flip-inner {
+    transform:rotateY(180deg);
+  }
+  
+  /* faces */
+  .flip-front,
+  .flip-back {
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    backface-visibility:hidden;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+  }
+  
+  /* recto */
+  .flip-front img{
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  
+  /* titre sur recto */
+  .flip-title{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    background:rgba(0,0,0,.55);
+    color:#fff;
+    padding:10px;
+    font-size:1.3em;
+    font-family:'sans serif',cursive;
+  }
+  
+  /* verso */
+  .flip-back{
+    background:#f9f9f9;
+    color:#333;
+    padding:25px 20px;
+    transform:rotateY(180deg);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    gap:10px;
+  }
+  
+  .flip-back h3{
+    margin:0 0 5px;
+    color:#2e5e2e;
+  }
+  
+  .mini-step{
+    font-size:.9em;
+    line-height:1.4;
+    color:#555;
+  }
+  
+
+/* a propos section */
+
+.about-section {
+    padding: 60px 20px;
+    background-color: #fff;
+  }
+  
+  .about-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  
+  .about-text {
+    flex: 1;
+    min-width: 300px;
+  }
+  
+  .about-text h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #228B22;
+    font-family: 'sans serif', cursive;
+  }
+  
+  .about-text p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+  }
+  
+  .about-image {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .about-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    object-fit: cover;
+    height: 400px;
+    box-shadow: 0 4px 12px rgb(9, 162, 19);
+  }
+  
+  /* Section inversée */
+  .about-section.reverse .about-content {
+    flex-direction: row-reverse;
+  }
+  
+  /* Responsive */
+  @media screen and (max-width: 768px) {
+    .about-content {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .about-section.reverse .about-content {
+      flex-direction: column;
+    }
+  }
+  
+
+  .cta-button {
+    text-align: center;
+    margin: 50px 0;
+  }
+  
+  .btn-services {
+    background-color: #228B22; /* vert forêt */
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    font-family: sans-serif, cursive;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  
+  .btn-services:hover {
+    transform: scale(1.05);
+    background-color:  #652712;
+  }
+  
+
+/* Contact section */
+
+.contact-page {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  .contact-page h1 {
+    text-align: center;
+    color: #2e5e2e;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    font-family: 'sans serif', cursive;
+  }
+  
+  .contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  .contact-form,
+  .contact-info {
+    flex: 1 1 400px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .contact-form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+  
+  .contact-form button {
+    margin-top: 20px;
+    background-color: #2e5e2e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .contact-form button:hover {
+    background-color: #1d3c1d;
+  }
+  
+  .success-message {
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+  }
+  
+  .contact-info h2, .contact-info h3 {
+    color: #2e5e2e;
+  }
+  
+  .map {
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 768px) {
+    .contact-container {
+      flex-direction: column;
+      padding: 20px;
+    }
+  
+    .contact-form,
+    .contact-info {
+      width: 100%;
+      padding: 10px 0;
+    }
+  
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+      width: 100%;
+      font-size: 1em;
+    }
+  
+    .map iframe {
+      height: 200px;
+      width: 100%;
+    }
+  
+    .contact-info ul {
+      padding-left: 20px;
+    }
+  
+    .thank-you-message {
+      font-size: 1.1em;
+      padding: 15px;
+    }
+  }
+  
+  
+  
+
+  /* Galerie */
+
+  .carousel-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #f4f4f4;
+  }
+  
+  .carousel-container {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  .carousel-images {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+  
+  .carousel-images img {
+    width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    height: 500px;
+  }
+  
+  .prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,128,0,0.7);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 50%;
+    z-index: 2;
+  }
+  
+  .prev:hover, .next:hover {
+    background-color:  #652712;
+  }
+  
+  .prev { left: 10px; }
+  .next { right: 10px; }
+  
+  /*Pourquoi choisir KAK’oil  */
+
+  .why-choose {
+    padding: 50px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+  }
+  
+  .values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .value-item {
+    flex: 1 1 250px;
+    max-width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+ 
+  .why-choose h2,
+  .testimonials h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #2e5e2e; /* Vert naturel */
+  font-family: 'sans serif', cursive;
+}
+ 
+
+  /* Témoignages clients */
+  .testimonials {
+    padding: 50px 20px;
+    background-color: #fff;
+    text-align: center;
+  }
+  
+  .testimonial-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .testimonial {
+    flex: 1 1 250px;
+    max-width: 300px;
+    padding: 20px;
+    border-left: 4px solid #006400;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    font-style: italic;
+  }
+  
+  /* Engagemnts et processus */
+
+  .engagements,
+.processus {
+  padding: 50px 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.engagements h2,
+.processus h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #2e5e2e; /* Vert naturel */
+  font-family: 'sans serif', cursive;
+}
+
+.engagements p,
+.engagements li,
+.processus p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: #333;
+}
+
+.engagements ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.engagements ul li::before {
+  content: "🌿 ";
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.step {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  flex: 1 1 250px;
+  max-width: 300px;
+  transition: transform 0.3s ease;
+}
+
+.step:hover {
+  transform: translateY(-5px);
+}
+
+.step h3 {
+  color: #2e5e2e;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+
+  
+/* fade-in-section   */
+
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  
+  .fade-in-section.visible {
+    opacity: 1;
+    transform: none;
+  }
+  
